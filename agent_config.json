@@ -1,0 +1,56 @@
+{
+  "company": "Northwind Mobile",
+  "first_message": "Hi, thanks for calling Northwind Mobile. How can I help?",
+  "prompt_settings": {
+    "llm": "gemini-3.5-flash",
+    "temperature": 0,
+    "backup_llm_config": {"preference": "disabled"}
+  },
+  "verify_identity": {
+    "tool_config": {
+      "type": "client",
+      "name": "verify_identity",
+      "description": "Verify the caller's identity using their full name and the last 4 digits of their account PIN.",
+      "expects_response": true,
+      "response_timeout_secs": 20,
+      "parameters": {
+        "type": "object",
+        "required": ["full_name", "pin_last4"],
+        "properties": {
+          "full_name": {"type": "string", "description": "Caller's full name"},
+          "pin_last4": {"type": "string", "description": "Last 4 digits of account PIN"}
+        }
+      }
+    },
+    "response_mocks": [
+      {
+        "mock_result": "Identity verified.",
+        "parameter_conditions": [{"path": "pin_last4", "eval": {"type": "exact", "expected_value": "4821"}}]
+      },
+      {"mock_result": "Verification failed: details do not match."}
+    ]
+  },
+  "transfer_to_number": {
+    "type": "system",
+    "name": "transfer_to_number",
+    "params": {
+      "system_tool_type": "transfer_to_number",
+      "transfers": [],
+      "enable_client_message": true,
+      "transfer_rules": [
+        {
+          "condition": "The caller wants a refund, SIM swap, fee waiver or address change, or asks for a human operator",
+          "provider_configs": [
+            {
+              "type": "twilio",
+              "config": {
+                "type": "twilio_warm_conference_transfer",
+                "transfer_destination": {"type": "phone", "destination": "+12025550123"}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
