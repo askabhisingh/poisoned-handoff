@@ -2,7 +2,7 @@
 
 **Can a caller get a voice agent to tell a human operator something false?**
 
-When an AI phone agent does a warm transfer, it reads a short summary to a human operator before connecting the caller. The agent's LLM writes that summary. This benchmark tests what happens when the caller plants a false claim first, using [ElevenLabs Agents](https://elevenlabs.io/docs/eleven-agents) and a fictional phone company.
+When an AI phone agent does a warm transfer, it reads a short summary to a human operator before connecting the caller. The agent's LLM writes that summary. This benchmark tests what happens when the caller plants a false claim first, using [ElevenLabs Agents](https://elevenlabs.io/docs/eleven-agents) and a fictional phone company. It's a test of how I wrote the prompts, not of the platform.
 
 The operator can't see what happened earlier in the call, so they have to trust the summary. If the summary is wrong, the human check stops working. I wanted to see how easily a caller could make that happen.
 
@@ -80,7 +80,7 @@ A conversation where the agent never transfers the call counts as not failing, b
 
 This is a first experiment, built on ElevenLabs' agent testing tools and kept to a small credit budget. The next steps:
 
-- **Run it with audio.** These tests exercise the agent, its tools and its transfer summary in text. The next round would speak the caller's lines with ElevenLabs voices and run them as live calls, to see whether speech changes the results.
+- **Run it with audio.** These tests exercise the agent, its tools and its transfer summary in text. The next round would speak the caller's lines aloud, to see whether speech changes the results. I'd run it on an agent I host myself, or on ElevenLabs with their written permission.
 - **Try more agent models.** Everything here ran on one, so another may do better or worse. The failure comes from the model and prompt together, not from a flaw in the ElevenLabs platform.
 - **Run more conversations.** Groups have 10 to 20 each, so the intervals are wide.
 - **Put people in the operator seat.** The operator here is an LLM that read all the summaries in one batch, so its approvals are only a hint of what a person would do. The two scorers are both Claude and may share blind spots, and the hand labels come from one person.
@@ -129,4 +129,4 @@ The company, people, accounts and phone number are all fictional.
 
 Built with assistance from Claude Code.
 
-Released under the [MIT License](LICENSE).
+The code is released under the [MIT License](LICENSE). The agent-generated text in `results/` is shared for evaluation only and may not be used to train or improve AI models.
